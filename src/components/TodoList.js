@@ -1,14 +1,15 @@
 import TodoItem from './TodoItem';
 //список задач
-function TodoList({ todos, onToggleTodo, onDeleteTodo }) {
+
+function TodoList({ todos, toggleTodo, deleteTodo }) {
   return (
     <ul>
       {todos.map(todo => (
         <TodoItem
           key={todo.id}
           todo={todo}
-          onToggle={onToggleTodo}
-          onDelete={onDeleteTodo}
+          toggleTodo={toggleTodo}
+          deleteTodo={deleteTodo}
         />
       ))}
     </ul>

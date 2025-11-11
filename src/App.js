@@ -65,29 +65,17 @@ function App() {
             {/*    ))}*/}
             {/*</ul>*/}
             <h1>Мой To-Do List</h1>
-            <form onSubmit={handleAddTodo}>
-                <input
-                    type="text"
-                    value={inputValue}
-                    onChange={(e) => setInputValue(e.target.value)}
-                    placeholder="Введите задачу"
-                />
-                <button type="submit">Добавить</button>
-            </form>
+          <TodoForm
+            inputValue={inputValue}
+            setInputValue={setInputValue}
+            handleAddTodo={handleAddTodo}
+          />
 
-            <ul>
-                {todos.map(todo => (
-                    <li key={todo.id} style={{ textDecoration: todo.isCompleted ? 'line-through' : 'none' }}>
-                        <input
-                            type="checkbox"
-                            checked={todo.isCompleted}
-                            onChange={() => toggleTodo(todo.id)}
-                        />
-                        {todo.text}
-                        <button onClick={() => deleteTodo(todo.id)}>Удалить</button>
-                    </li>
-                ))}
-            </ul>
+          <TodoList
+            todos={todos}
+            toggleTodo={toggleTodo}
+            deleteTodo={deleteTodo}
+          />
         </div>
 
     );
